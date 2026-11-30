@@ -6,11 +6,13 @@ This is a **proof-only** repository. The scoreboard is public. The playbook is n
 
 ## Headline results
 
-| Result | Mojo | C++ baseline | Evidence |
+| Result | Mojo (kernel avg) | C++ baseline (kernel avg) | Evidence |
 |---|---|---|---|
 | softmax over 1,024 inputs | **7,589 ns** | 8,039 ns | [`receipts/softmax-mojo-6520ec25`](receipts/softmax-mojo-6520ec25/receipt.json) vs [`receipts/softmax-cpp-7cc26262`](receipts/softmax-cpp-7cc26262/receipt.json) |
 | embed_search | **134,079 ns** | 179,702 ns (~1.34×) | [`receipts/embed_search-mojo-d083e8a4`](receipts/embed_search-mojo-d083e8a4/receipt.json) vs [`receipts/embed_search-cpp-95f25de4`](receipts/embed_search-cpp-95f25de4/receipt.json) |
 | The Impossible App — incremental exact search over 1,856 passages | **60/60 edit batches exact, 0 mismatches** | — | [`results/impossible-app-RESULTS.md`](results/impossible-app-RESULTS.md) |
+
+**How these numbers were picked** (labels added 2026-11-29 after an outside review): the times above are kernel averages from the single best receipt per engine — softmax: best of 3 Mojo receipts and best of 3 C++ receipts; embed_search: best of 3 Mojo and best of 2 C++. They are not medians across receipts. On wall clock the softmax result reverses: in the headline pair (5 runs each) the median wall time was 85,833,210 ns (Mojo) vs 83,594,851 ns (C++), so the softmax win is a kernel-time win only. The embed_search win holds on wall clock too (median 278,039,706 ns vs 338,147,049 ns in the headline pair).
 
 Full summaries: [`results/`](results/) · Receipt format: [`SCHEMA.md`](SCHEMA.md) · Every file's size and SHA-256: [`MANIFEST.md`](MANIFEST.md)
 
